@@ -1,10 +1,13 @@
 package in.ashokit.service;
 
+import in.ashokit.dto.OrderDto;
 import in.ashokit.entity.OrderEntity;
 import in.ashokit.entity.UserEntity;
 import in.ashokit.repository.OrderRepository;
 import in.ashokit.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -93,5 +96,10 @@ public class NotificationService {
             builder.append(ch);
         }
         return builder.toString();
+    }
+
+    @KafkaListener(topics="ORDERS-TOPIC", groupId="grp-1")
+    public void listenMessage(@Payload OrderDto orderDto) {
+        System.out.println("order message received from kafka topic : " + orderDto.toString());
     }
 }

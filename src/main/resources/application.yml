@@ -1,8 +1,17 @@
 spring:
   application:
-    name: Notifications-MS
+    name: notifications-api
   config:
     import: configserver:http://localhost:1111
+  kafka:
+    bootstrap-servers:
+      - localhost:9092
+    consumer:
+      group-id: grp-1
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: '*'
 #  datasource:
 #    driver-class-name: com.mysql.cj.jdbc.Driver
 #    url: jdbc:mysql://localhost:3306/ecom
